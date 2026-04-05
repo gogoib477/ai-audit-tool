@@ -4,13 +4,7 @@ import { useState } from 'react';
 import styles from './page.module.css';
 
 /* ─── Types ─────────────────────────────────────────────── */
-interface AuditSection {
-  id: string;
-  title: string;
-  icon: React.ReactNode;
-  color: string;
-  items: string[];
-}
+
 
 interface AuditResult {
   url: string;
@@ -69,10 +63,10 @@ const SECTION_META = [
 ] as const;
 
 type SectionMeta = typeof SECTION_META[number];
-interface AuditSection extends Omit<SectionMeta, 'id'> {
+type AuditSection = Omit<SectionMeta, 'id'> & {
   id: string;
   items: string[];
-}
+};
 
 /* Map flat API response → AuditResult */
 function buildResult(url: string, data: ApiResponse): AuditResult {
